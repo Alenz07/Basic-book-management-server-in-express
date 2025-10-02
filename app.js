@@ -1,0 +1,10 @@
+http = require("http")
+express = require("express")
+app  = express()
+books  = require("./books")
+app.get("/",(req,res)=>{
+    res.send("this is book store")
+})
+app.use("/books", books)
+const server = http.createServer(app)
+server.listen(2000)
